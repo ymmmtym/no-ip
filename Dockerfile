@@ -1,4 +1,4 @@
-FROM alpine:3.24.4 AS builder
+FROM alpine:3.25.0 AS builder
 LABEL maintainer="yumenomatayume"
 
 RUN apk add --no-cache \
@@ -14,7 +14,7 @@ WORKDIR /noip-2.1.9-1
 RUN make
 
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 WORKDIR /opt/noip
 RUN adduser -D noip && chown -R noip:noip /opt/noip
